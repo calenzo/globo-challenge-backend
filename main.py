@@ -1,10 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.interactors import (
-    ListPokemonResponse,
-    ListPokemonInteractor
-)
+from src.interactors.list_pokemon_interactor import ListPokemonInteractor
 
 app = FastAPI()
 
@@ -20,19 +17,13 @@ URL_API_POK = 'https://pokeapi.co/api/v2/'
 
 @app.get("/pokemon")
 def list_pokemon():
+    interactor = ListPokemonInteractor(
+        url_api_pok=URL_API_POK
+    )
 
-    return {
-        "items": [
-            {
-              "name": "bulbasaur",
-              "url": "https://pokeapi.co/api/v2/pokemon/1/",
-            },
-            {
-              "name": "ivysaur",
-              "url": "https://pokeapi.co/api/v2/pokemon/2/",
-            }
-        ]
-    }
+    result = interactor.run()
+
+    return result()
 
 
 @app.post("/pokemon")
